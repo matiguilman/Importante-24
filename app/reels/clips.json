@@ -1,0 +1,490 @@
+[
+  {
+    "id": "CL-43",
+    "name": "Submariner · Negro bicolor",
+    "brand": "Rolex",
+    "price": "$390.000",
+    "image": "/clips/CL-43.jpg",
+    "video": "/clips/CL-43.mp4"
+  },
+  {
+    "id": "CL-44",
+    "name": "Daytona · Negro, bisel oscuro",
+    "brand": "Rolex",
+    "price": "$400.000",
+    "image": "/clips/CL-44.jpg",
+    "video": "/clips/CL-44.mp4"
+  },
+  {
+    "id": "CL-45",
+    "name": "Oyster Perpetual · Azul",
+    "brand": "Rolex",
+    "price": "$360.000",
+    "image": "/clips/CL-45.jpg",
+    "video": "/clips/CL-45.mp4"
+  },
+  {
+    "id": "CL-46",
+    "name": "Daytona · Negro y contadores blancos",
+    "brand": "Rolex",
+    "price": "$405.000",
+    "image": "/clips/CL-46.jpg",
+    "video": "/clips/CL-46.mp4"
+  },
+  {
+    "id": "CL-47",
+    "name": "Submariner · Azul intenso",
+    "brand": "Rolex",
+    "price": "$385.000",
+    "image": "/clips/CL-47.jpg",
+    "video": "/clips/CL-47.mp4"
+  },
+  {
+    "id": "CL-48",
+    "name": "Oyster Perpetual · Verde agua",
+    "brand": "Rolex",
+    "price": "$365.000",
+    "image": "/clips/CL-48.jpg",
+    "video": "/clips/CL-48.mp4"
+  },
+  {
+    "id": "CL-49",
+    "name": "Daytona · Champagne, correa negra",
+    "brand": "Rolex",
+    "price": "$405.000",
+    "image": "/clips/CL-49.jpg",
+    "video": "/clips/CL-49.mp4"
+  },
+  {
+    "id": "CL-50",
+    "name": "Daytona · Oro rosa, correa negra",
+    "brand": "Rolex",
+    "price": "$410.000",
+    "image": "/clips/CL-50.jpg",
+    "video": "/clips/CL-50.mp4"
+  },
+  {
+    "id": "CL-51",
+    "name": "Daytona · Blanco bicolor",
+    "brand": "Rolex",
+    "price": "$405.000",
+    "image": "/clips/CL-51.jpg",
+    "video": "/clips/CL-51.mp4"
+  },
+  {
+    "id": "CL-52",
+    "name": "Oyster Perpetual · Rosa",
+    "brand": "Rolex",
+    "price": "$360.000",
+    "image": "/clips/CL-52.jpg",
+    "video": "/clips/CL-52.mp4"
+  },
+  {
+    "id": "CL-53",
+    "name": "Daytona · Cobre, correa negra",
+    "brand": "Rolex",
+    "price": "$405.000",
+    "image": "/clips/CL-53.jpg",
+    "video": "/clips/CL-53.mp4"
+  },
+  {
+    "id": "CL-54",
+    "name": "Daytona · Negro y acero",
+    "brand": "Rolex",
+    "price": "$400.000",
+    "image": "/clips/CL-54.jpg",
+    "video": "/clips/CL-54.mp4"
+  },
+  {
+    "id": "CL-55",
+    "name": "Submariner · Azul y dorado",
+    "brand": "Rolex",
+    "price": "$395.000",
+    "image": "/clips/CL-55.jpg",
+    "video": "/clips/CL-55.mp4"
+  },
+  {
+    "id": "CL-56",
+    "name": "Submariner · Negro y acero",
+    "brand": "Rolex",
+    "price": "$380.000",
+    "image": "/clips/CL-56.jpg",
+    "video": "/clips/CL-56.mp4"
+  },
+  {
+    "id": "CL-57",
+    "name": "Submariner · Negro, bisel verde",
+    "brand": "Rolex",
+    "price": "$390.000",
+    "image": "/clips/CL-57.jpg",
+    "video": "/clips/CL-57.mp4"
+  },
+  {
+    "id": "CL-58",
+    "name": "Submariner · Negro y dorado",
+    "brand": "Rolex",
+    "price": "$395.000",
+    "image": "/clips/CL-58.jpg",
+    "video": "/clips/CL-58.mp4"
+  },
+  {
+    "id": "CL-59",
+    "name": "GMT-Master II · Negro y gris",
+    "brand": "Rolex",
+    "price": "$395.000",
+    "image": "/clips/CL-59.jpg",
+    "video": "/clips/CL-59.mp4"
+  },
+  {
+    "id": "CL-60",
+    "name": "Oyster Perpetual · Amarillo",
+    "brand": "Rolex",
+    "price": "$365.000",
+    "image": "/clips/CL-60.jpg",
+    "video": "/clips/CL-60.mp4"
+  },
+  {
+    "id": "CL-61",
+    "name": "Daytona · Negro y dorado",
+    "brand": "Rolex",
+    "price": "$410.000",
+    "image": "/clips/CL-61.jpg",
+    "video": "/clips/CL-61.mp4"
+  },
+  {
+    "id": "CL-01",
+    "name": "Daytona · Negro y dorado",
+    "brand": "Rolex",
+    "price": "$410.000",
+    "image": "/clips/CL-01.jpg",
+    "video": "/clips/CL-01.mp4"
+  },
+  {
+    "id": "CL-04",
+    "name": "Submariner · Negro y acero",
+    "brand": "Rolex",
+    "price": "$380.000",
+    "image": "/clips/CL-04.jpg",
+    "video": "/clips/CL-04.mp4"
+  },
+  {
+    "id": "CL-05",
+    "name": "Datejust · Azul noche, bisel liso",
+    "brand": "Rolex",
+    "price": "$370.000",
+    "image": "/clips/CL-05.jpg",
+    "video": "/clips/CL-05.mp4"
+  },
+  {
+    "id": "CL-06",
+    "name": "Datejust · Blanco, bisel estriado",
+    "brand": "Rolex",
+    "price": "$375.000",
+    "image": "/clips/CL-06.jpg",
+    "video": "/clips/CL-06.mp4"
+  },
+  {
+    "id": "CL-07",
+    "name": "Datejust · Negro, bisel estriado",
+    "brand": "Rolex",
+    "price": "$375.000",
+    "image": "/clips/CL-07.jpg",
+    "video": "/clips/CL-07.mp4"
+  },
+  {
+    "id": "CL-08",
+    "name": "Datejust · Verde, bisel liso",
+    "brand": "Rolex",
+    "price": "$370.000",
+    "image": "/clips/CL-08.jpg",
+    "video": "/clips/CL-08.mp4"
+  },
+  {
+    "id": "CL-09",
+    "name": "Datejust · Verde bicolor",
+    "brand": "Rolex",
+    "price": "$385.000",
+    "image": "/clips/CL-09.jpg",
+    "video": "/clips/CL-09.mp4"
+  },
+  {
+    "id": "CL-10",
+    "name": "Yacht-Master · Chocolate bicolor",
+    "brand": "Rolex",
+    "price": "$395.000",
+    "image": "/clips/CL-10.jpg",
+    "video": "/clips/CL-10.mp4"
+  },
+  {
+    "id": "CL-11",
+    "name": "Yacht-Master · Negro, correa negra",
+    "brand": "Rolex",
+    "price": "$390.000",
+    "image": "/clips/CL-11.jpg",
+    "video": "/clips/CL-11.mp4"
+  },
+  {
+    "id": "CL-12",
+    "name": "Daytona · Oro rosa",
+    "brand": "Rolex",
+    "price": "$410.000",
+    "image": "/clips/CL-12.jpg",
+    "video": "/clips/CL-12.mp4"
+  },
+  {
+    "id": "CL-13",
+    "name": "Daytona · Azul hielo, bisel marrón",
+    "brand": "Rolex",
+    "price": "$410.000",
+    "image": "/clips/CL-13.jpg",
+    "video": "/clips/CL-13.mp4"
+  },
+  {
+    "id": "CL-14",
+    "name": "Daytona · Negro, bisel plateado",
+    "brand": "Rolex",
+    "price": "$400.000",
+    "image": "/clips/CL-14.jpg",
+    "video": "/clips/CL-14.mp4"
+  },
+  {
+    "id": "CL-15",
+    "name": "Daytona · Blanco, bisel negro",
+    "brand": "Rolex",
+    "price": "$405.000",
+    "image": "/clips/CL-15.jpg",
+    "video": "/clips/CL-15.mp4"
+  },
+  {
+    "id": "CL-16",
+    "name": "Datejust · Azul, números romanos",
+    "brand": "Rolex",
+    "price": "$380.000",
+    "image": "/clips/CL-16.jpg",
+    "video": "/clips/CL-16.mp4"
+  },
+  {
+    "id": "CL-17",
+    "name": "GMT-Master II · Negro y verde",
+    "brand": "Rolex",
+    "price": "$395.000",
+    "image": "/clips/CL-17.jpg",
+    "video": "/clips/CL-17.mp4"
+  },
+  {
+    "id": "CL-18",
+    "name": "GMT-Master II · Negro y azul",
+    "brand": "Rolex",
+    "price": "$395.000",
+    "image": "/clips/CL-18.jpg",
+    "video": "/clips/CL-18.mp4"
+  },
+  {
+    "id": "CL-19",
+    "name": "GMT-Master II · Negro y marrón",
+    "brand": "Rolex",
+    "price": "$405.000",
+    "image": "/clips/CL-19.jpg",
+    "video": "/clips/CL-19.mp4"
+  },
+  {
+    "id": "CL-20",
+    "name": "Ballon Bleu · Rosa, números romanos",
+    "brand": "Cartier",
+    "price": "$380.000",
+    "image": "/clips/CL-20.jpg",
+    "video": "/clips/CL-20.mp4"
+  },
+  {
+    "id": "CL-21",
+    "name": "GMT-Master II · Rojo y azul",
+    "brand": "Rolex",
+    "price": "$400.000",
+    "image": "/clips/CL-21.jpg",
+    "video": "/clips/CL-21.mp4"
+  },
+  {
+    "id": "CL-22",
+    "name": "GMT-Master II · Negro y azul",
+    "brand": "Rolex",
+    "price": "$395.000",
+    "image": "/clips/CL-22.jpg",
+    "video": "/clips/CL-22.mp4"
+  },
+  {
+    "id": "CL-23",
+    "name": "Daytona · Azul, bisel plateado",
+    "brand": "Rolex",
+    "price": "$400.000",
+    "image": "/clips/CL-23.jpg",
+    "video": "/clips/CL-23.mp4"
+  },
+  {
+    "id": "CL-24",
+    "name": "Daytona · Oro rosa, correa negra",
+    "brand": "Rolex",
+    "price": "$410.000",
+    "image": "/clips/CL-24.jpg",
+    "video": "/clips/CL-24.mp4"
+  },
+  {
+    "id": "CL-25",
+    "name": "Santos · Blanco y acero",
+    "brand": "Cartier",
+    "price": "$380.000",
+    "image": "/clips/CL-25.jpg",
+    "video": "/clips/CL-25.mp4"
+  },
+  {
+    "id": "CL-26",
+    "name": "Santos · Azul y acero",
+    "brand": "Cartier",
+    "price": "$385.000",
+    "image": "/clips/CL-26.jpg",
+    "video": "/clips/CL-26.mp4"
+  },
+  {
+    "id": "CL-27",
+    "name": "Santos · Verde y acero",
+    "brand": "Cartier",
+    "price": "$385.000",
+    "image": "/clips/CL-27.jpg",
+    "video": "/clips/CL-27.mp4"
+  },
+  {
+    "id": "CL-28",
+    "name": "Santos · Negro y acero",
+    "brand": "Cartier",
+    "price": "$385.000",
+    "image": "/clips/CL-28.jpg",
+    "video": "/clips/CL-28.mp4"
+  },
+  {
+    "id": "CL-29",
+    "name": "Ballon Bleu · Rosa, números romanos",
+    "brand": "Cartier",
+    "price": "$380.000",
+    "image": "/clips/CL-29.jpg",
+    "video": "/clips/CL-29.mp4"
+  },
+  {
+    "id": "CL-30",
+    "name": "Ballon Bleu · Blanco, números romanos",
+    "brand": "Cartier",
+    "price": "$380.000",
+    "image": "/clips/CL-30.jpg",
+    "video": "/clips/CL-30.mp4"
+  },
+  {
+    "id": "CL-31",
+    "name": "Ballon Bleu · Rosa, números romanos",
+    "brand": "Cartier",
+    "price": "$380.000",
+    "image": "/clips/CL-31.jpg",
+    "video": "/clips/CL-31.mp4"
+  },
+  {
+    "id": "CL-32",
+    "name": "Santos · Verde y acero",
+    "brand": "Cartier",
+    "price": "$385.000",
+    "image": "/clips/CL-32.jpg",
+    "video": "/clips/CL-32.mp4"
+  },
+  {
+    "id": "CL-33",
+    "name": "Ballon Bleu · Negro, números romanos",
+    "brand": "Cartier",
+    "price": "$380.000",
+    "image": "/clips/CL-33.jpg",
+    "video": "/clips/CL-33.mp4"
+  },
+  {
+    "id": "CL-34",
+    "name": "Ballon Bleu · Azul, números romanos",
+    "brand": "Cartier",
+    "price": "$380.000",
+    "image": "/clips/CL-34.jpg",
+    "video": "/clips/CL-34.mp4"
+  },
+  {
+    "id": "CL-35",
+    "name": "Ballon Bleu · Blanco, números romanos",
+    "brand": "Cartier",
+    "price": "$380.000",
+    "image": "/clips/CL-35.jpg",
+    "video": "/clips/CL-35.mp4"
+  },
+  {
+    "id": "CL-36",
+    "name": "Milgauss · Azul, cristal verde",
+    "brand": "Rolex",
+    "price": "$390.000",
+    "image": "/clips/CL-36.jpg",
+    "video": "/clips/CL-36.mp4"
+  },
+  {
+    "id": "CL-37",
+    "name": "Milgauss · Turquesa, cristal verde",
+    "brand": "Rolex",
+    "price": "$390.000",
+    "image": "/clips/CL-37.jpg",
+    "video": "/clips/CL-37.mp4"
+  },
+  {
+    "id": "CL-38",
+    "name": "Milgauss · Gris oscuro",
+    "brand": "Rolex",
+    "price": "$385.000",
+    "image": "/clips/CL-38.jpg",
+    "video": "/clips/CL-38.mp4"
+  },
+  {
+    "id": "CL-39",
+    "name": "Nautilus · Blanco y acero",
+    "brand": "Patek Philippe",
+    "price": "$410.000",
+    "image": "/clips/CL-39.jpg",
+    "video": "/clips/CL-39.mp4"
+  },
+  {
+    "id": "CL-40",
+    "name": "Oyster Perpetual · Negro",
+    "brand": "Rolex",
+    "price": "$360.000",
+    "image": "/clips/CL-40.jpg",
+    "video": "/clips/CL-40.mp4"
+  },
+  {
+    "id": "CL-41",
+    "name": "Oyster Perpetual · Turquesa",
+    "brand": "Rolex",
+    "price": "$365.000",
+    "image": "/clips/CL-41.jpg",
+    "video": "/clips/CL-41.mp4"
+  },
+  {
+    "id": "CL-42",
+    "name": "Oyster Perpetual · Rojo",
+    "brand": "Rolex",
+    "price": "$365.000",
+    "image": "/clips/CL-42.jpg",
+    "video": "/clips/CL-42.mp4"
+  },
+  {
+    "id": "CL-02",
+    "name": "Selección de relojes · Estuche",
+    "brand": "Rolex",
+    "price": "$360.000 a $410.000 c/u",
+    "image": "/clips/CL-02.jpg",
+    "video": "/clips/CL-02.mp4"
+  },
+  {
+    "id": "CL-03",
+    "name": "Selección Daytona · Estuche",
+    "brand": "Rolex",
+    "price": "$360.000 a $410.000 c/u",
+    "image": "/clips/CL-03.jpg",
+    "video": "/clips/CL-03.mp4"
+  }
+]

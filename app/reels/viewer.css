@@ -1,0 +1,39 @@
+ .cinema {height:100dvh;background:radial-gradient(ellipse at top,#332d24,#090909 75%);color:#fff}
+.stage {position:relative;max-width:min(100vw, max(390px,60dvh));margin:auto;height:100%;background:#101010}
+.stage header,.stage footer,.stage aside,.stage output {position:absolute;z-index:2}
+.stage header,.stage footer {left:0;right:0;padding:16px}
+.stage header {display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#000d,transparent);padding-top:max(10px,env(safe-area-inset-top));padding-bottom:38px;pointer-events:none}
+.stage header a,.stage header button {pointer-events:auto}
+.stage header a {display:flex;align-items:center;gap:5px;font: bold 21px var(--font-playfair),serif}
+.stage b {color:#f5d391;text-transform:uppercase;font-size:11px;letter-spacing:.14em}
+.stage aside {right:12px;bottom:31%;display:grid;gap:8px}
+.stage aside button,.stage header button,.film span {display:grid;place-items:center;min-width:44px;height:44px;background:#1118;border-radius:99px;border:1px solid #fff3;backdrop-filter:blur(8px)}
+.stage [aria-pressed=true]{color:#ffd382}
+.stage button:disabled {opacity:.35}
+.feed {height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.feed section {height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.film,.film video {height:100%;width:100%;display:block;object-fit:contain;background:black}
+.film {position:relative}
+.film span,.stage output {position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);padding:10px}
+.stage output {background:black;border-radius:12px}
+.stage footer {bottom:0;background:linear-gradient(transparent,#000c 38%,#080808 90%);padding-top:60px;padding-bottom:max(10px,env(safe-area-inset-bottom));pointer-events:none}
+.stage footer h1 {font: 600 clamp(20px,3dvh,30px)/1.18 var(--font-playfair),serif;max-width:80%;margin:5px 0}
+.stage footer strong {font-size:16px}
+.stage footer a {display:flex;pointer-events:auto;margin:13px 0 7px}
+.stage small {text-align:center;display:block;font-size:12px;color:#ddd}
+.shelf {padding:80px 12px 32px;display:grid;grid-template-columns:repeat(2,1fr);align-content:start;gap:12px;overflow:auto;height:100%;font-size:14px}
+.shelf div,.shelf p {grid-column:1/-1}
+.shelf div button {padding:10px 18px;border-radius:24px;background:#262626;margin-right:10px}
+.shelf img {aspect-ratio:3/4;width:100%;object-fit:cover;border-radius:10px;margin-bottom:6px}
+.shelf>button {text-align:left}
+@media(max-height:560px){.stage aside{bottom:15%;gap:1px}.stage footer{padding-top:20px}.stage small{display:none}.stage aside button{min-width:34px;height:34px}}
+
+.shelf>button {align-self:start}
+.shelf>button small {text-align:left;color:#ccba95;margin:5px 0}
+.shelf>button strong {display:block;color:#f4d69e;margin-top:4px}
+.stage footer h1 {text-wrap:balance;font-size:clamp(19px,2.7dvh,27px)}
+.stage footer strong {color:#ffdfa4;font-size:19px}
+.stage aside {bottom:34%}
+@media(max-height:560px){.stage aside{bottom:20%}.stage footer h1{font-size:16px}.stage footer a{margin:4px auto}}
+
+.shelf select {grid-column:1/-1;border:1px solid #594c37;border-radius:12px;padding:10px 14px;color:#f2dec0;background:#181714;font-size:16px}

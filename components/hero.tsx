@@ -1,7 +1,8 @@
 "use client"
 
+import styles from "./feature.module.css"
 import { useState } from "react"
-import { ArrowDown, ChevronLeft, ChevronRight, MessageCircle, Truck, MapPin, Wallet } from "lucide-react"
+import { ArrowDown, ChevronLeft, ChevronRight, MessageCircle, Play, Truck, MapPin, Wallet } from "lucide-react"
 import { useWaNumber, productLink } from "@/lib/wa-context"
 import { rolexAAAWatches, nautilusWatches, seamasterWatches, tagHeuerWatches } from "@/lib/watch-data"
 
@@ -12,7 +13,23 @@ export function Hero() {
   const watch = picks[index]
   return (
     <section className="festive text-ivory">
-      <div className="mx-auto grid max-w-7xl items-center px-5 pt-28 sm:px-8 sm:pt-36 md:grid-cols-2">
+      <div className="mx-auto max-w-7xl px-3 pt-28 sm:px-8 sm:pt-40">
+        <a href="/reels" className={styles.feature} data-feature="clon">
+          <img src="/clips/CL-49.jpg" alt="" width="360" height="640" fetchPriority="high" />
+          <span className="relative">
+            <span className="block text-[10px] font-bold uppercase tracking-[.18em] text-gold-light sm:text-xs">Colección exclusiva</span>
+            <span className="mt-1 block font-serif text-[clamp(1.72rem,8vw,2.4rem)] leading-tight sm:text-4xl">Calidad Clon</span>
+            <span className="mt-1 block text-sm text-white/90 sm:text-base">Mirá cada reloj en detalle</span>
+          </span>
+          <span className="relative inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f4d899] px-4 text-sm font-bold text-black">
+            <Play size={15} fill="currentColor" aria-hidden="true"/> Ver todos los videos
+          </span>
+        </a>
+        <a className="mx-auto flex min-h-12 w-fit items-center gap-2 text-sm font-semibold md:hidden" href="#catalogo">
+          Ver catálogo AAA <ArrowDown size={16}/>
+        </a>
+      </div>
+      <div className="mx-auto grid max-w-7xl items-center px-5 sm:px-8 md:grid-cols-2 md:pt-4">
         <div className="order-2 pb-8 text-center md:order-1 md:py-12 md:text-left">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[.23em] text-primary">✦ Especial de Navidad · 24Import ✦</p>
           <h1 className="font-serif text-[clamp(2.3rem,5.6vw,5rem)] leading-[1.04]">Esta Navidad,<br/><em className="text-gold-light">regalá tiempo</em></h1>
@@ -24,7 +41,7 @@ export function Hero() {
               href={`https://wa.me/${number}?text=${encodeURIComponent("¡Hola, 24Import! ¿Me ayudan a elegir un regalo de Navidad según mi presupuesto?")}`}>
               <MessageCircle size={20}/> Elegir por WhatsApp
             </a>
-            <a href="#catalogo" className="inline-flex min-h-11 items-center gap-2 font-medium hover:text-primary">Ver catálogo <ArrowDown size={17}/></a>
+            <a href="#catalogo" className="hidden md:inline-flex min-h-11 items-center gap-2 font-medium hover:text-primary">Ver catálogo AAA <ArrowDown size={17}/></a>
           </div>
         </div>
         <div id="destacados" className="relative order-1 mb-3 flex flex-col items-center md:order-2 md:mb-0 md:pb-9">

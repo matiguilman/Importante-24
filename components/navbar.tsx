@@ -40,10 +40,11 @@ export function Navbar() {
               24
             </span>
             <span className="font-serif text-2xl font-bold tracking-tight text-primary sm:text-3xl">
-              Import ✦
+              Import<span className="hidden min-[365px]:inline"> ✦</span>
             </span>
           </a>
 
+          <a href="/reels" className="whitespace-nowrap text-sm text-gold-light font-semibold">▶ Clon</a>
           <div className="hidden items-center gap-8 lg:flex">
             {links.map((link) => (
               <a
