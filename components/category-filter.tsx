@@ -3,6 +3,10 @@
 import { cn } from "@/lib/utils"
 
 interface CategoryFilterProps {
+  query: string
+  max: string
+  onQuery: (query:string)=>void
+  onMax: (max:string)=>void
   categories: string[]
   activeCategory: string
   onCategoryChange: (category: string) => void
@@ -11,36 +15,35 @@ interface CategoryFilterProps {
 export function CategoryFilter({
   categories,
   activeCategory,
-  onCategoryChange
+  onCategoryChange, query, onQuery, max, onMax
 }: CategoryFilterProps) {
-  const handleCategoryClick = (category: string) => {
-    onCategoryChange(category)
-    
-    // Smooth scroll to section if not "Todos"
-    if (category !== "Todos") {
-      const sectionId = category.toLowerCase().replace(/\s+/g, "-")
-      const element = document.getElementById(sectionId)
-      if (element) {
-        const offset = 100 // Account for sticky nav + filter
-        const top = element.getBoundingClientRect().top + window.scrollY - offset
-        window.scrollTo({ top, behavior: "smooth" })
-      }
-    }
+  function resetPosition() {
+    const start = document.getElementById("catalogo")
+    if(start && start.getBoundingClientRect().top < 0) start.scrollIntoView({behavior:"instant"})
   }
-
   return (
-    <div className="sticky top-16 sm:top-20 z-40 bg-background/80 backdrop-blur-lg border-b border-border/50 py-4">
+    <div id="marcas" className="sticky top-16 z-40 border-b border-border bg-background py-2 sm:top-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
+        <div className="mb-2 flex gap-2">
+          <input type="search" aria-label="Buscar modelo o color" placeholder="Modelo o color" value={query}
+            onChange={e=>{onQuery(e.target.value);resetPosition()}} className="min-h-11 min-w-0 flex-1 rounded-xl border border-border bg-card px-3"/>
+          <select aria-label="Precio máximo" value={max} onChange={e=>{onMax(e.target.value);resetPosition()}}
+            className="min-h-11 max-w-[48%] rounded-xl border border-border bg-card px-2">
+            <option value="">Precio máx.</option>
+            {[170000,200000,250000,300000,350000].map(n=><option key={n} value={n}>Hasta ${n.toLocaleString("es-AR")}</option>)}
+          </select>
+        </div>
+        <div className="flex snap-x snap-mandatory items-center gap-2 overflow-x-auto [scrollbar-width:none]" aria-label="Filtrar relojes por marca">
           {categories.map((category) => (
             <button
               key={category}
-              onClick={() => handleCategoryClick(category)}
+              onClick={() => {onCategoryChange(category); resetPosition()}}
+              aria-pressed={activeCategory === category}
               className={cn(
-                "flex-shrink-0 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300",
+                "min-h-11 flex-shrink-0 snap-start rounded-full px-4 py-2 text-sm font-semibold transition-all duration-300",
                 activeCategory === category
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                  : "bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  ? "bg-navy text-ivory shadow-lg shadow-navy/15"
+                  : "border border-border bg-card text-foreground hover:border-primary hover:bg-secondary"
               )}
             >
               {category}

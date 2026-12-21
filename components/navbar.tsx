@@ -1,18 +1,25 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import { MessageCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useWaNumber } from "@/lib/wa-context"
 
-const WHATSAPP_URL = "https://wa.me/5491162152890"
+const links = [
+  { href: "#regalos", label: "Regalos" },
+  { href: "#catalogo", label: "Catálogo" },
+  { href: "#como-comprar", label: "Cómo comprar" },
+]
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const waNumber = useWaNumber()
+  const message = encodeURIComponent(
+    "Hola! Vi el especial de Navidad de 24Import. ¿Me ayudan a elegir un regalo y coordinar la entrega?"
+  )
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
-    }
+    const handleScroll = () => setScrolled(window.scrollY > 20)
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
@@ -20,30 +27,44 @@ export function Navbar() {
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 text-ivory transition-all duration-300",
         scrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border/50"
-          : "bg-transparent"
+          ? "border-b border-primary/25 bg-[#072b21] shadow-lg shadow-black/10 backdrop-blur-xl"
+          : "bg-[#072b21]"
       )}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
-          {/* Logo */}
-          <a href="#" className="flex items-center gap-2">
-            <span className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-foreground">
-              24<span className="text-primary">Import</span>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between sm:h-20">
+          <a href="#" className="flex items-baseline" aria-label="24Import, ir al inicio">
+            <span className="font-serif text-2xl font-bold tracking-tight text-ivory sm:text-3xl">
+              24
+            </span>
+            <span className="font-serif text-2xl font-bold tracking-tight text-primary sm:text-3xl">
+              Import ✦
             </span>
           </a>
 
-          {/* WhatsApp CTA */}
+          <div className="hidden items-center gap-8 lg:flex">
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-base font-medium text-ivory/78 transition hover:text-primary"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
           <a
-            href={WHATSAPP_URL}
+            href={`https://wa.me/${waNumber}?text=${message}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 bg-primary text-primary-foreground rounded-full font-medium text-sm sm:text-base transition-all duration-300 hover:bg-primary/90 hover:scale-105"
+            className="flex min-h-11 items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-bold text-primary-foreground transition hover:bg-[#6ded9e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ivory sm:px-5 sm:text-base"
           >
-            <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span>Consultar</span>
+            <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+            <span className="sm:hidden">WhatsApp</span>
+            <span className="hidden sm:inline">WhatsApp</span>
           </a>
         </div>
       </div>

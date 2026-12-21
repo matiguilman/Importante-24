@@ -924,14 +924,14 @@ export const tagHeuerWatches: Watch[] = [
     name: "Carrera Steel Esfera Negra Crono",
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/carrera-steel-esfera-negra-crono.jpg",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "carrera-steel-negra-segundero-rojo",
     name: "Carrera Steel Negra Segundero Rojo",
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/carrera-steel-negra-segundero-rojo.jpg",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-crono-amarilla-rubber-amarillo",
@@ -939,7 +939,7 @@ export const tagHeuerWatches: Watch[] = [
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-crono-amarilla-rubber-amarillo.jpg",
     video: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/videos/formula1-crono-amarilla-rubber-amarillo.mp4",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-crono-esfera-amarilla-steel",
@@ -947,14 +947,14 @@ export const tagHeuerWatches: Watch[] = [
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-crono-esfera-amarilla-steel.jpg",
     video: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/videos/formula1-crono-esfera-amarilla-steel.mp4",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-crono-esfera-naranja-steel",
     name: "Formula 1 Crono Esfera Naranja Steel",
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-crono-esfera-naranja-steel.jpg",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-crono-esfera-negra-tachymetre",
@@ -962,7 +962,7 @@ export const tagHeuerWatches: Watch[] = [
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-crono-esfera-negra-tachymetre.jpg",
     video: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/videos/formula1-crono-esfera-negra-tachymetre.mp4",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-crono-esfera-roja-rubber",
@@ -970,7 +970,7 @@ export const tagHeuerWatches: Watch[] = [
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-crono-esfera-roja-rubber.jpg",
     video: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/videos/formula1-crono-esfera-roja-rubber.mp4",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-crono-esfera-roja-tachymetre",
@@ -978,7 +978,7 @@ export const tagHeuerWatches: Watch[] = [
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-crono-esfera-roja-tachymetre.jpg",
     video: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/videos/formula1-crono-esfera-roja-tachymetre.mp4",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-crono-verde-rubber-verde",
@@ -986,7 +986,7 @@ export const tagHeuerWatches: Watch[] = [
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-crono-verde-rubber-verde.jpg",
     video: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/videos/formula1-crono-verde-rubber-verde.mp4",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-kimi-esfera-azul-bracelet",
@@ -994,7 +994,7 @@ export const tagHeuerWatches: Watch[] = [
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-kimi-esfera-azul-bracelet.jpg",
     video: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/videos/formula1-kimi-esfera-azul-bracelet.mp4",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-kimi-esfera-negra-steel",
@@ -1002,14 +1002,14 @@ export const tagHeuerWatches: Watch[] = [
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-kimi-esfera-negra-steel.jpg",
     video: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/videos/formula1-kimi-esfera-negra-steel.mp4",
-    price: "$ 280.000",
+    price: "$ 350.000",
   },
   {
     id: "formula1-steel-esfera-verde-crono",
     name: "Formula 1 Steel Esfera Verde Crono",
     brand: "Tag Heuer",
     image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/formula1-steel-esfera-verde-crono.jpg",
-    price: "$ 280.000",
+    price: "$ 350.000",
   }
 ]
 

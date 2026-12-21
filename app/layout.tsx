@@ -14,8 +14,9 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: '24Import | Relojes de Alta Gama',
-  description: 'Catálogo de relojes de alta gama. Rolex, Tag Heuer y más. Envíos a todo el país. Pago contra entrega en Buenos Aires.',
+  metadataBase: new URL('https://import24.netlify.app'),
+  title: '24Import | Regalos de Navidad · Relojes',
+  description: 'Catálogo de relojes AAA+ con atención personalizada por WhatsApp, entrega coordinada en Buenos Aires y envíos a todo el país.',
   generator: 'v0.app',
   keywords: ['relojes', 'alta gama', 'rolex', 'tag heuer', 'argentina', 'buenos aires'],
   icons: {
@@ -35,13 +36,27 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
+  openGraph: {
+    title: '24Import | Especial de Navidad',
+    description: 'Relojes desde $160.000. Consultá ideas de regalo y fechas de entrega por WhatsApp.',
+    url: '/',
+    siteName: '24Import',
+    locale: 'es_AR',
+    type: 'website',
+    images: [{ url: '/og.png', width: 1672, height: 941, alt: '24Import — Elegí tu próximo reloj' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: '24Import | Especial de Navidad',
+    description: 'Relojes desde $160.000. Consultá ideas de regalo y fechas de entrega por WhatsApp.',
+    images: ['/og.png'],
+  },
 }
 
 export const viewport: Viewport = {
   themeColor: '#0D0D0D',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 }
 
 export default function RootLayout({

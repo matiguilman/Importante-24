@@ -69,7 +69,7 @@ export function Testimonials() {
   }
 
   return (
-    <section className="py-16 sm:py-24 bg-gradient-to-b from-background to-card/30">
+    <section className="bg-gradient-to-b from-ivory to-secondary/45 py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-10 sm:mb-14">
@@ -86,14 +86,14 @@ export function Testimonials() {
           {/* Navigation buttons */}
           <button
             onClick={() => scroll("left")}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 -ml-4 w-10 h-10 rounded-full bg-secondary/80 backdrop-blur-sm border border-border/50 text-foreground flex items-center justify-center transition-all hover:bg-primary hover:text-primary-foreground hover:border-primary hidden sm:flex"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 -ml-4 w-10 h-10 rounded-full border border-navy/20 bg-navy text-ivory shadow-lg shadow-navy/10 backdrop-blur-sm flex items-center justify-center transition-all hover:border-primary hover:bg-navy-soft hover:text-ivory hidden sm:flex"
             aria-label="Previous testimonials"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={() => scroll("right")}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 -mr-4 w-10 h-10 rounded-full bg-secondary/80 backdrop-blur-sm border border-border/50 text-foreground flex items-center justify-center transition-all hover:bg-primary hover:text-primary-foreground hover:border-primary hidden sm:flex"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 -mr-4 w-10 h-10 rounded-full border border-navy/20 bg-navy text-ivory shadow-lg shadow-navy/10 backdrop-blur-sm flex items-center justify-center transition-all hover:border-primary hover:bg-navy-soft hover:text-ivory hidden sm:flex"
             aria-label="Next testimonials"
           >
             <ChevronRight className="w-5 h-5" />
@@ -109,13 +109,13 @@ export function Testimonials() {
                 key={testimonial.id}
                 className="flex-shrink-0 w-[280px] sm:w-[320px] snap-start"
               >
-                <div className="h-full p-6 rounded-xl bg-secondary/30 border border-border/50 backdrop-blur-sm flex flex-col gap-4 transition-all duration-300 hover:border-primary/30 hover:bg-secondary/50">
+                <div className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:border-primary/50 hover:shadow-xl hover:shadow-navy/10">
                   {/* Stars */}
                   <div className="flex gap-1">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className="w-4 h-4 fill-primary text-primary"
+                        className="w-4 h-4 fill-gold-dark text-gold-dark"
                       />
                     ))}
                   </div>
