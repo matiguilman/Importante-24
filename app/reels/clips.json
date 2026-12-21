@@ -486,5 +486,127 @@
     "price": "$360.000 a $410.000 c/u",
     "image": "/clips/CL-03.jpg",
     "video": "/clips/CL-03.mp4"
+  },
+  {
+    "id": "CL-62",
+    "name": "Nautilus · Azul y acero",
+    "brand": "Patek Philippe",
+    "price": "$410.000",
+    "image": "/clips/CL-62.jpg",
+    "video": "/clips/CL-62.mp4"
+  },
+  {
+    "id": "CL-63",
+    "name": "Submariner · Azul intenso",
+    "brand": "Rolex",
+    "price": "$385.000",
+    "image": "/clips/CL-63.jpg",
+    "video": "/clips/CL-63.mp4"
+  },
+  {
+    "id": "CL-64",
+    "name": "Daytona · Azul, bisel plateado",
+    "brand": "Rolex",
+    "price": "$400.000",
+    "image": "/clips/CL-64.jpg",
+    "video": "/clips/CL-64.mp4"
+  },
+  {
+    "id": "CL-65",
+    "name": "Nautilus · Negro y acero",
+    "brand": "Patek Philippe",
+    "price": "$410.000",
+    "image": "/clips/CL-65.jpg",
+    "video": "/clips/CL-65.mp4"
+  },
+  {
+    "id": "CL-66",
+    "name": "Aquanaut · Cuatro colores de correa",
+    "brand": "Patek Philippe",
+    "price": "$400.000 c/u",
+    "image": "/clips/CL-66.jpg",
+    "video": "/clips/CL-66.mp4",
+    "models": [
+      "Aquanaut"
+    ]
+  },
+  {
+    "id": "CL-67",
+    "name": "Milgauss · Negro, agujas amarillas",
+    "brand": "Rolex",
+    "price": "$390.000",
+    "image": "/clips/CL-67.jpg",
+    "video": "/clips/CL-67.mp4"
+  },
+  {
+    "id": "CL-68",
+    "name": "Nautilus · Verde y acero",
+    "brand": "Patek Philippe",
+    "price": "$410.000",
+    "image": "/clips/CL-68.jpg",
+    "video": "/clips/CL-68.mp4"
+  },
+  {
+    "id": "CL-69",
+    "name": "Nautilus · Azul con subesferas",
+    "brand": "Patek Philippe",
+    "price": "$410.000",
+    "image": "/clips/CL-69.jpg",
+    "video": "/clips/CL-69.mp4"
+  },
+  {
+    "id": "CL-70",
+    "name": "Yacht-Master II · Blanco, bisel azul",
+    "brand": "Rolex",
+    "price": "$405.000",
+    "image": "/clips/CL-70.jpg",
+    "video": "/clips/CL-70.mp4"
+  },
+  {
+    "id": "CL-71",
+    "name": "Seamaster Diver 300M · Negro y acero",
+    "brand": "Omega",
+    "price": "$390.000",
+    "image": "/clips/CL-71.jpg",
+    "video": "/clips/CL-71.mp4"
+  },
+  {
+    "id": "CL-72",
+    "name": "Seamaster Diver 300M · Blanco, correa negra",
+    "brand": "Omega",
+    "price": "$390.000",
+    "image": "/clips/CL-72.jpg",
+    "video": "/clips/CL-72.mp4"
+  },
+  {
+    "id": "CL-73",
+    "name": "Yacht-Master · Oro rosa, correa negra",
+    "brand": "Rolex",
+    "price": "$395.000",
+    "image": "/clips/CL-73.jpg",
+    "video": "/clips/CL-73.mp4"
+  },
+  {
+    "id": "CL-74",
+    "name": "Datejust · Verde bicolor y negro",
+    "brand": "Rolex",
+    "price": "$385.000 y $375.000",
+    "image": "/clips/CL-74.jpg",
+    "video": "/clips/CL-74.mp4",
+    "models": [
+      "Datejust"
+    ]
+  },
+  {
+    "id": "CL-75",
+    "name": "Yacht-Master y Submariner · Negros",
+    "brand": "Rolex",
+    "price": "$390.000 y $380.000",
+    "image": "/clips/CL-75.jpg",
+    "video": "/clips/CL-75.mp4",
+    "models": [
+      "Yacht-Master",
+      "Submariner"
+    ]
   }
 ]
