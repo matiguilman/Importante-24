@@ -923,7 +923,7 @@ export const tagHeuerWatches: Watch[] = [
     id: "carrera-steel-esfera-negra-crono",
     name: "Carrera Steel Esfera Negra Crono",
     brand: "Tag Heuer",
-    image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/carrera-steel-esfera-negra-crono.jpg",
+    image: "https://pub-2dc14380d377459bb1669cd28137a39e.r2.dev/relojes/fotos/carrera-steel-esfera-negra-crono.jpg.jpg",
     price: "$ 350.000",
   },
   {

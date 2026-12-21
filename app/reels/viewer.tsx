@@ -1,6 +1,9 @@
 "use client"
 
-import { useEffect,useState,useRef } from "react"
+import { releaseOnUnmount } from "@/lib/video"
+import Link from "next/link"
+
+import { useCallback,useEffect,useState,useRef } from "react"
 import { ArrowLeft, ChevronUp, ChevronDown, Heart, Grid2X2, Play, Share2, MessageCircle, Clapperboard } from "lucide-react"
 import { useWaNumber } from "@/lib/wa-context"
 import "./viewer.css"
@@ -31,26 +34,30 @@ function shuffledClips(items: Clip[], sharedId: string) {
   return order
 }
 
-function Film({clip,active}:{clip:Clip,active:boolean}) {
+function Film({clip}:{clip:Clip}) {
   const ref=useRef<HTMLVideoElement>(null)
+  const attach = useCallback((video:HTMLVideoElement | null)=>{
+    ref.current = video
+    return releaseOnUnmount(video)
+  },[])
   const [paused,pause]=useState(false)
   const [failed,fail]=useState(false)
   useEffect(()=>{
     const video=ref.current!
     const sync=()=>{
-      if (!active || document.hidden) video.pause()
-      else if (!paused) video.play().catch(error=>{if(error.name==="NotAllowedError") pause(true)})
+      if (paused || document.hidden) video.pause()
+      else video.play().catch(error=>{if(error.name!=="AbortError") pause(true)})
     }
     sync()
     document.addEventListener("visibilitychange",sync)
     return ()=>{document.removeEventListener("visibilitychange",sync);video.pause()}
-  },[active,paused])
-  return <button tabIndex={active?0:-1} aria-label={failed?"Reintentar":paused?"Reproducir":"Pausar"}
+  },[paused])
+  return <button aria-label={failed?"Reintentar":paused?"Reproducir":"Pausar"}
     onClick={()=>{
-      if(failed){fail(false);ref.current?.load();ref.current?.play().catch(()=>pause(true));return}
+      if(failed){fail(false);pause(false);ref.current?.load();ref.current?.play().catch(()=>pause(true));return}
       pause(!paused)
     }} className="film">
-    <video ref={ref} src={clip.video} poster={clip.image} playsInline loop muted preload={active?"auto":"metadata"}
+    <video ref={attach} src={clip.video} poster={clip.image} playsInline loop muted preload="auto"
       onError={()=>fail(true)} onPlaying={()=>fail(false)}/>
     {failed?<span>Reintentar video</span>:paused?<span><Play/></span>:null}
   </button>
@@ -126,7 +133,7 @@ export default function Viewer({items}:{items:Clip[]}){
   return <main className="cinema">
     <div className="stage">
       <header>
-        <a aria-label="Volver al catálogo" href="/#catalogo"><ArrowLeft size={19}/>24Import</a>
+        <Link aria-label="Volver al catálogo" href="/#catalogo"><ArrowLeft size={19}/>24Import</Link>
         <b>{label}</b>
         <button aria-label={grid?"Ver videos":"Cuadrícula"} onClick={()=>{setGrid(!grid);if(!visible.length){setSaved(false);setModel("")}}}>
           {grid?<Clapperboard/>:<Grid2X2/>}
@@ -149,7 +156,8 @@ export default function Viewer({items}:{items:Clip[]}){
           setIndex(Math.max(0,Math.min(visible.length-1,Math.round(el.scrollTop/el.clientHeight))))
         }}>
           {visible.map((w,i)=><section key={w.id}>
-            {Math.abs(i-index)<=1 && <Film clip={w} active={i===index}/>}
+            {i===index ? <Film clip={w}/> : Math.abs(i-index)===1 &&
+              <img className="film" alt="" src={w.image} decoding="async"/>}
           </section>)}
         </div>
         {current && <>

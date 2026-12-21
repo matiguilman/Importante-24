@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import { useEffect, useState } from "react"
 import { MessageCircle } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -44,7 +46,7 @@ export function Navbar() {
             </span>
           </a>
 
-          <a href="/reels" className="whitespace-nowrap text-sm text-gold-light font-semibold">▶ Clon</a>
+          <Link prefetch={false} href="/reels" className="whitespace-nowrap text-sm text-gold-light font-semibold">▶ Clon</Link>
           <div className="hidden items-center gap-8 lg:flex">
             {links.map((link) => (
               <a

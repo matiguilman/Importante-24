@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import styles from "./feature.module.css"
 import { useState } from "react"
 import { ArrowDown, ChevronLeft, ChevronRight, MessageCircle, Play, Truck, MapPin, Wallet } from "lucide-react"
@@ -14,7 +16,7 @@ export function Hero() {
   return (
     <section className="festive text-ivory">
       <div className="mx-auto max-w-7xl px-3 pt-28 sm:px-8 sm:pt-40">
-        <a href="/reels" className={styles.feature} data-feature="clon">
+        <Link prefetch={false} href="/reels" className={styles.feature} data-feature="clon">
           <img src="/clips/CL-49.jpg" alt="" width="360" height="640" fetchPriority="high" />
           <span className="relative">
             <span className="block text-[10px] font-bold uppercase tracking-[.18em] text-gold-light sm:text-xs">Colección exclusiva</span>
@@ -24,7 +26,7 @@ export function Hero() {
           <span className="relative inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f4d899] px-4 text-sm font-bold text-black">
             <Play size={15} fill="currentColor" aria-hidden="true"/> Ver todos los videos
           </span>
-        </a>
+        </Link>
         <a className="mx-auto flex min-h-12 w-fit items-center gap-2 text-sm font-semibold md:hidden" href="#catalogo">
           Ver catálogo AAA <ArrowDown size={16}/>
         </a>
