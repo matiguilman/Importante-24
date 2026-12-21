@@ -5,7 +5,31 @@ import { ArrowLeft, ChevronUp, ChevronDown, Heart, Grid2X2, Play, Share2, Messag
 import { useWaNumber } from "@/lib/wa-context"
 import "./viewer.css"
 
-type Clip = {id:string, name:string, brand:string, video:string, image:string, price:string}
+type Clip = {id:string, name:string, brand:string, video:string, image:string, price:string, models?:string[]}
+
+function shuffledClips(items: Clip[], sharedId: string) {
+  const order = [...items]
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const temp = order[i]
+    order[i] = order[j]
+    order[j] = temp
+  }
+
+  // A shared link starts with that watch, leaving every other clip in the queue.
+  const shared = order.findIndex(clip => clip.id === sharedId)
+  if (shared > 0) order.unshift(...order.splice(shared, 1))
+  try {
+    const last = sessionStorage.getItem("24-clon-first")
+    if (shared < 0 && order.length > 1 && order[0].id === last) {
+      order.push(order.shift()!)
+    }
+    if (order.length) sessionStorage.setItem("24-clon-first", order[0].id)
+  } catch {
+    // Private browsing may block storage. The shuffled queue still works.
+  }
+  return order
+}
 
 function Film({clip,active}:{clip:Clip,active:boolean}) {
   const ref=useRef<HTMLVideoElement>(null)
@@ -33,6 +57,8 @@ function Film({clip,active}:{clip:Clip,active:boolean}) {
 }
 
 export default function Viewer({items}:{items:Clip[]}){
+  const [order,setOrder]=useState<Clip[] | null>(null)
+  const started=useRef(false)
   const [index,setIndex]=useState(0)
   const [grid,setGrid]=useState(false)
   const [liked,setLiked]=useState<string[]>([])
@@ -40,9 +66,10 @@ export default function Viewer({items}:{items:Clip[]}){
   const [model,setModel]=useState("")
   const [notice,setNotice]=useState("")
   const feed=useRef<HTMLDivElement>(null)
-  const family=(clip:Clip)=>clip.name.split(" · ")[0]
-  const models=[...new Set(items.map(family))].sort()
-  const visible=items.filter(w=>(!saved||liked.includes(w.id))&&(!model||family(w)===model))
+  const families=(clip:Clip)=>clip.models ?? [clip.name.split(" · ")[0]]
+  const models=[...new Set(items.flatMap(families))].sort()
+  const visible=(order ?? []).filter(w=>(!saved||liked.includes(w.id))&&(!model||
+    (model==="comparativas" ? !!w.models : families(w).includes(model))))
   const current=visible[index]
   const number=useWaNumber()
   const key="24-clon"
@@ -51,9 +78,11 @@ export default function Viewer({items}:{items:Clip[]}){
       const ids=JSON.parse(localStorage.getItem(key)||"[]")
       if(Array.isArray(ids)) setLiked(ids)
     }catch{}
-    const i=items.findIndex(w=>w.id===location.hash.slice(1))
-    if(i>=0) requestAnimationFrame(()=>move(i))
-  },[key])
+    if (!started.current) {
+      started.current=true
+      setOrder(shuffledClips(items,location.hash.slice(1)))
+    }
+  },[items,key])
   useEffect(()=>{
     if(!grid && feed.current) feed.current.scrollTop=index*feed.current.clientHeight
   },[grid,saved,model])
@@ -91,6 +120,7 @@ export default function Viewer({items}:{items:Clip[]}){
       else window.prompt("Copiá el enlace del reloj",url)
     }catch(e){if((e as Error).name!=="AbortError") setNotice("No se pudo compartir")}
   }
+  if(!order) return <main className="cinema grid place-items-center" role="status">Cargando videos…</main>
   if(!items.length) return <main className="cinema p-8">Próximamente · <a href="/">Volver al catálogo</a></main>
   const label="Réplica · Clon"
   return <main className="cinema">
@@ -106,11 +136,12 @@ export default function Viewer({items}:{items:Clip[]}){
         <div>{["Todos","Favoritos"].map((t,i)=><button key={t} aria-pressed={saved===!!i} onClick={()=>{setSaved(!!i);setIndex(0)}}>{t}</button>)}</div>
         <select aria-label="Filtrar por modelo" value={model} onChange={e=>{setModel(e.target.value);setIndex(0)}}>
           <option value="">Todos los modelos</option>
+          {items.some(w=>w.models) && <option value="comparativas">Comparativas</option>}
           {models.map(m=><option key={m} value={m}>{m}</option>)}
         </select>
         {!visible.length && <p>No tenés favoritos en esta selección. Tocá el corazón en un video para guardarlo acá.</p>}
         {visible.map((w,i)=><button key={w.id} onClick={()=>move(i)}>
-          <img alt="" loading="lazy" src={w.image}/><small>{w.brand} · {w.id}</small>{w.name}<strong>{w.price}</strong>
+          <img alt="" loading="lazy" src={w.image}/><small>{w.models?"Comparativa":w.brand} · {w.id}</small>{w.name}<strong>{w.price}</strong>
         </button>)}
       </div>:<>
         <div ref={feed} className="feed" onScroll={e=>{
@@ -129,7 +160,7 @@ export default function Viewer({items}:{items:Clip[]}){
             <button aria-label="Siguiente" disabled={index===visible.length-1} onClick={()=>move(index+1)}><ChevronDown/></button>
           </aside>
           <footer aria-live="polite">
-            <b>{current.brand} · {current.id} · {index+1} / {visible.length}</b>
+            <b>{current.models?"Comparativa":current.brand} · {current.id} · {index+1} / {visible.length}</b>
             <h1>{current.name}</h1>
             <strong>{current.price}</strong>
             <a className="chat-link" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${number}?text=${encodeURIComponent("¡Hola! Vi el video de "+current.brand+" "+current.name+" (réplica Clon, "+current.price+"). ¿Me confirman disponibilidad y entrega? Ref. "+current.id)}`}><MessageCircle size={18}/>Consultar por WhatsApp</a>
