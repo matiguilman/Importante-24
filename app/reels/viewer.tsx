@@ -34,7 +34,9 @@ function shuffledClips(items: Clip[], sharedId: string) {
   return order
 }
 
-function Film({clip}:{clip:Clip}) {
+function Film({clip, active, onReady}:{clip:Clip, active:boolean, onReady:(id:string)=>void}) {
+  const [original,setOriginal]=useState(false)
+  const src=original ? clip.video : clip.video.replace("/clips/","/reels-v1/")
   const ref=useRef<HTMLVideoElement>(null)
   const attach = useCallback((video:HTMLVideoElement | null)=>{
     ref.current = video
@@ -44,6 +46,9 @@ function Film({clip}:{clip:Clip}) {
   const [failed,fail]=useState(false)
   useEffect(()=>{
     const video=ref.current!
+    // Promote the buffered element in place. Only the visible reel may play.
+    if (!active) { video.pause(); return }
+    video.muted=true
     const sync=()=>{
       if (paused || document.hidden) video.pause()
       else video.play().catch(error=>{if(error.name!=="AbortError") pause(true)})
@@ -51,14 +56,30 @@ function Film({clip}:{clip:Clip}) {
     sync()
     document.addEventListener("visibilitychange",sync)
     return ()=>{document.removeEventListener("visibilitychange",sync);video.pause()}
-  },[paused])
-  return <button aria-label={failed?"Reintentar":paused?"Reproducir":"Pausar"}
+  },[active,paused,src])
+  useEffect(()=>{
+    if (!active || paused || failed) return
+    const video=ref.current!
+    const warm=()=>{
+      if (!document.hidden && !video.paused && video.currentTime>=0.35 &&
+          video.readyState>=HTMLMediaElement.HAVE_FUTURE_DATA) {
+        onReady(clip.id)
+        video.removeEventListener("timeupdate",warm)
+      }
+    }
+    video.addEventListener("timeupdate",warm)
+    return ()=>video.removeEventListener("timeupdate",warm)
+  },[active,paused,failed,clip.id,onReady,src])
+  return <button tabIndex={active?0:-1} aria-hidden={!active} aria-label={failed?"Reintentar":paused?"Reproducir":"Pausar"}
     onClick={()=>{
       if(failed){fail(false);pause(false);ref.current?.load();ref.current?.play().catch(()=>pause(true));return}
       pause(!paused)
     }} className="film">
-    <video ref={attach} src={clip.video} poster={clip.image} playsInline loop muted preload="auto"
-      onError={()=>fail(true)} onPlaying={()=>fail(false)}/>
+    <video ref={attach} src={src} poster={clip.image} playsInline loop muted preload="auto"
+      onError={()=>{
+        if (!original) {setOriginal(true);pause(false)}
+        else fail(true)
+      }} onPlaying={()=>fail(false)}/>
     {failed?<span>Reintentar video</span>:paused?<span><Play/></span>:null}
   </button>
 }
@@ -66,6 +87,7 @@ function Film({clip}:{clip:Clip}) {
 export default function Viewer({items}:{items:Clip[]}){
   const [order,setOrder]=useState<Clip[] | null>(null)
   const started=useRef(false)
+  const [ready,setReady]=useState("")
   const [index,setIndex]=useState(0)
   const [grid,setGrid]=useState(false)
   const [liked,setLiked]=useState<string[]>([])
@@ -78,6 +100,7 @@ export default function Viewer({items}:{items:Clip[]}){
   const visible=(order ?? []).filter(w=>(!saved||liked.includes(w.id))&&(!model||
     (model==="comparativas" ? !!w.models : families(w).includes(model))))
   const current=visible[index]
+  const warmNext=current && current.id===ready
   const number=useWaNumber()
   const key="24-clon"
   useEffect(()=>{
@@ -133,7 +156,7 @@ export default function Viewer({items}:{items:Clip[]}){
   return <main className="cinema">
     <div className="stage">
       <header>
-        <Link aria-label="Volver al catálogo" href="/#catalogo"><ArrowLeft size={19}/>24Import</Link>
+        <Link prefetch={false} aria-label="Volver al catálogo" href="/#catalogo"><ArrowLeft size={19}/>24Import</Link>
         <b>{label}</b>
         <button aria-label={grid?"Ver videos":"Cuadrícula"} onClick={()=>{setGrid(!grid);if(!visible.length){setSaved(false);setModel("")}}}>
           {grid?<Clapperboard/>:<Grid2X2/>}
@@ -156,7 +179,7 @@ export default function Viewer({items}:{items:Clip[]}){
           setIndex(Math.max(0,Math.min(visible.length-1,Math.round(el.scrollTop/el.clientHeight))))
         }}>
           {visible.map((w,i)=><section key={w.id}>
-            {i===index ? <Film clip={w}/> : Math.abs(i-index)===1 &&
+            {i===index || (warmNext && i===index+1) ? <Film clip={w} active={i===index} onReady={setReady}/> : Math.abs(i-index)===1 &&
               <img className="film" alt="" src={w.image} decoding="async"/>}
           </section>)}
         </div>

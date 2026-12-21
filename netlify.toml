@@ -4,3 +4,8 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+[[headers]]
+  for = "/reels-v1/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
