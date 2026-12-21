@@ -60,15 +60,25 @@ function Film({clip, active, onReady}:{clip:Clip, active:boolean, onReady:(id:st
   useEffect(()=>{
     if (!active || paused || failed) return
     const video=ref.current!
+    // Skip speculative downloads for quick swipes and data-saving connections.
+    const connection=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection
+    if (connection?.saveData) return
     const warm=()=>{
-      if (!document.hidden && !video.paused && video.currentTime>=0.35 &&
+      if (!document.hidden && !video.paused && video.currentTime>=1.15 &&
           video.readyState>=HTMLMediaElement.HAVE_FUTURE_DATA) {
         onReady(clip.id)
         video.removeEventListener("timeupdate",warm)
       }
     }
-    video.addEventListener("timeupdate",warm)
-    return ()=>video.removeEventListener("timeupdate",warm)
+    const resume=()=>{
+      if (!document.hidden) video.addEventListener("timeupdate",warm)
+    }
+    resume()
+    document.addEventListener("visibilitychange",resume)
+    return ()=>{
+      document.removeEventListener("visibilitychange",resume)
+      video.removeEventListener("timeupdate",warm)
+    }
   },[active,paused,failed,clip.id,onReady,src])
   return <button tabIndex={active?0:-1} aria-hidden={!active} aria-label={failed?"Reintentar":paused?"Reproducir":"Pausar"}
     onClick={()=>{
@@ -88,6 +98,11 @@ export default function Viewer({items}:{items:Clip[]}){
   const [order,setOrder]=useState<Clip[] | null>(null)
   const started=useRef(false)
   const [ready,setReady]=useState("")
+  useEffect(()=>{
+    const clear=()=>{ if (document.hidden) setReady("") }
+    document.addEventListener("visibilitychange",clear)
+    return ()=>document.removeEventListener("visibilitychange",clear)
+  },[])
   const [index,setIndex]=useState(0)
   const [grid,setGrid]=useState(false)
   const [liked,setLiked]=useState<string[]>([])
@@ -100,6 +115,7 @@ export default function Viewer({items}:{items:Clip[]}){
   const visible=(order ?? []).filter(w=>(!saved||liked.includes(w.id))&&(!model||
     (model==="comparativas" ? !!w.models : families(w).includes(model))))
   const current=visible[index]
+  useEffect(()=>{ setReady("") },[current?.id,grid])
   const warmNext=current && current.id===ready
   const number=useWaNumber()
   const key="24-clon"

@@ -1,4 +1,6 @@
 [build]
+  # Only skip pushes known to change documentation or tests alone.
+  ignore = """test -n "$CACHED_COMMIT_REF" && test -n "$COMMIT_REF" && test "$CACHED_COMMIT_REF" != "$COMMIT_REF" && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- . ':(exclude)README.md' ':(exclude)docs/**' ':(exclude)tests/**'"""
   command = "npm run build"
   publish = ".next"
 
@@ -8,4 +10,14 @@
 [[headers]]
   for = "/reels-v1/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/thumbs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/clips/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
